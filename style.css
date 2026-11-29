@@ -1,0 +1,336 @@
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at center,
+        #510013 0%, #190008 45%, #050505 85%);
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 500px;
+    padding: 30px 15px;
+}
+
+/* LOGOTIPO XO */
+
+.logo {
+    font-size: 55px;
+    font-weight: 900;
+    letter-spacing: 12px;
+    color: #ff1744;
+    text-shadow: 0 0 25px red;
+    margin-bottom: 30px;
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #ff5277;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(32px, 8vw, 48px);
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px #ff003c;
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* CAJA DE REGALO */
+
+.gift {
+    position: relative;
+    display: block;
+    width: 220px;
+    height: 220px;
+    margin: 45px auto 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    animation: flotar 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px #ff003c66);
+}
+
+.caja {
+    position: absolute;
+    bottom: 0;
+    left: 15px;
+    width: 190px;
+    height: 145px;
+    border-radius: 0 0 8px 8px;
+    background: linear-gradient(135deg, #303030, #080808);
+    border: 1px solid #444;
+}
+
+.caja::before {
+    content: "";
+    position: absolute;
+    left: 75px;
+    width: 40px;
+    height: 100%;
+    background: linear-gradient(90deg, #90001e, #ff1744, #90001e);
+}
+
+.tapa {
+    position: absolute;
+    top: 55px;
+    left: 0;
+    width: 220px;
+    height: 40px;
+    background: linear-gradient(135deg, #333, #111);
+    border: 1px solid #555;
+    border-radius: 5px;
+    z-index: 3;
+}
+
+.tapa::before {
+    content: "";
+    position: absolute;
+    left: 89px;
+    width: 40px;
+    height: 100%;
+    background: #e60036;
+}
+
+/* LAZO ROJO */
+
+.lazo {
+    position: absolute;
+    top: 15px;
+    left: 100px;
+    z-index: 4;
+}
+
+.lazo::before,
+.lazo::after {
+    content: "";
+    position: absolute;
+    width: 55px;
+    height: 35px;
+    border: 10px solid #e60036;
+    border-radius: 50%;
+}
+
+.lazo::before {
+    right: -10px;
+    transform: rotate(25deg);
+}
+
+.lazo::after {
+    left: -10px;
+    transform: rotate(-25deg);
+}
+
+.instruccion {
+    color: #ff8da5;
+    font-size: 14px;
+    animation: parpadeo 2s infinite;
+}
+
+/* PERSONAJE Y FELICITACIÓN */
+
+.personaje {
+    width: 100%;
+    max-width: 280px;
+    max-height: 340px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 25px #ff003c88);
+    animation: aparecer 1.2s ease-out both;
+}
+
+.corazon {
+    font-size: 65px;
+    margin: 10px;
+    animation: latido 1.2s infinite;
+}
+
+.dedicatoria {
+    font-size: 17px;
+    margin: 20px 0;
+    color: #ffd5df;
+}
+
+.firma {
+    font-size: 35px;
+    font-weight: bold;
+    letter-spacing: 8px;
+    color: #ff1744;
+    margin: 20px;
+}
+
+#repetir {
+    padding: 12px 25px;
+    border: 1px solid #ff1744;
+    background: transparent;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+#repetir:hover {
+    background: #a00026;
+}
+
+/* ANIMACIONES */
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes parpadeo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.2) translateY(60px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes temblar {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+}
+
+@keyframes abrirTapa {
+    to {
+        transform: translateY(-150px) rotate(-35deg);
+        opacity: 0;
+    }
+}
+
+.gift.abriendo {
+    animation: temblar 0.2s 5;
+}
+
+.gift.abierta {
+    animation: none;
+}
+
+.gift.abierta .tapa,
+.gift.abierta .lazo {
+    animation: abrirTapa 0.8s forwards;
+}
+
+/* PARTÍCULAS Y CORAZONES */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particula {
+    position: absolute;
+    bottom: -40px;
+    color: #ff1744;
+    text-shadow: 0 0 12px red;
+    animation: subir 5s linear forwards;
+}
+
+@keyframes subir {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    15% { opacity: 1; }
+    100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* PERSONALIZACIÓN ROSA PARA ADRIANA */
+
+body {
+    background: radial-gradient(ellipse at center,
+        #650c48 0%, #26051f 45%, #080308 85%);
+}
+
+.logo, .firma {
+    color: #ff69b4;
+    text-shadow: 0 0 15px #ff1493,
+                 0 0 35px #ff69b4;
+}
+
+h1 {
+    text-shadow: 0 0 20px #ff69b4;
+}
+
+.subtitle, .instruccion {
+    color: #ff9bd5;
+}
+
+.gift {
+    filter: drop-shadow(0 0 30px #ff69b477);
+}
+
+.caja::before {
+    background: linear-gradient(90deg,
+        #b02070, #ff9bd5, #b02070);
+}
+
+.tapa::before {
+    background: #ff69b4;
+}
+
+.lazo::before,
+.lazo::after {
+    border-color: #ff69b4;
+}
+
+.personaje {
+    filter: drop-shadow(0 0 25px #ff69b488);
+}
+
+.dedicatoria {
+    color: #ffe0f2;
+}
+
+.particula {
+    color: #ff69b4;
+    text-shadow: 0 0 15px #ff1493;
+}
+
+#repetir {
+    border-color: #ff69b4;
+}
+
+#repetir:hover {
+    background: #a02070;
+}
